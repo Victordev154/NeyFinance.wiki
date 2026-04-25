@@ -8,9 +8,9 @@
 - Descrição: Garantir que a transação é salva corretamente no banco
 - Modo de falha: Não salva
 
-### Teste 3 – Teste de login
-- Descrição: Validar autenticação com credenciais válidas e inválidas
-- Modo de falha: Não autentica
+### Teste 3 – Validação de login
+- Descrição: Verificar se o sistema permite acesso apenas com credenciais válidas e bloqueia acessos inválidos.
+- Modo de falha controlado: Falha no processo de autenticação
 
 ### Teste 4 – Teste de listagem
 - Descrição: Verificar se os dados são carregados corretamente
