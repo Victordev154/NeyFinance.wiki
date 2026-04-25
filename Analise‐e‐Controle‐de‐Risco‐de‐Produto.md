@@ -1,3 +1,9 @@
+## Introdução
+
+A Análise de Modos de Falha e Efeitos (FMEA) é uma técnica utilizada para identificar possíveis falhas em um produto e avaliar seus impactos no funcionamento do sistema. No contexto deste projeto, a FMEA foi aplicada com foco no software NeyFinance, considerando apenas aspectos relacionados ao produto, desconsiderando fatores de processo, gestão ou operação.
+
+O objetivo é antecipar possíveis problemas, analisar sua criticidade por meio dos critérios de Severidade (S), Ocorrência (O) e Detecção (D), e definir ações de controle baseadas em testes. A partir desses critérios, é calculado o Número de Prioridade de Risco (RPN), que auxilia na priorização das falhas mais críticas.
+
 ## Tabela FMEA
 
 | Função | Modo de Falha | Efeito | Causa | S | O | D | RPN | Ação |
@@ -7,6 +13,20 @@
 | Login | Não autentica | Usuário não acessa | Erro backend | 9 | 4 | 3 | 108 | Teste de autenticação |
 | Listagem | Não carrega dados | Usuário não vê info | Falha banco | 7 | 5 | 4 | 140 | Teste de consulta |
 | Exclusão | Deleta errado | Perda indevida | Bug lógica | 10 | 3 | 6 | 180 | Teste de exclusão |
+
+## Cálculo do RPN
+
+O Número de Prioridade de Risco (RPN) é calculado a partir da multiplicação dos seguintes fatores:
+
+- Severidade (S): impacto da falha no sistema
+- Ocorrência (O): frequência com que a falha pode ocorrer
+- Detecção (D): dificuldade de identificar a falha
+
+Fórmula:
+
+RPN = S × O × D
+
+Quanto maior o valor do RPN, maior a prioridade de atenção para a falha identificada.
 
 ## Matriz FMEA
 
