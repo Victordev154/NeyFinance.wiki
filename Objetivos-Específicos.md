@@ -6,4 +6,4 @@ Separação de contas: Ajudar o usuário a separar o que é gasto pessoal do que
 
 Histórico mensal: Guardar os dados de meses passados para que o usuário possa comparar se o mês foi positivo ou negativo em relação ao passado.
 
-mapear os requisitos de negócio; segundo, implementar a API com validações no backend; e terceiro, garantir a cobertura de testes."
+mapear os requisitos de negócio; segundo, implementar a API com validações no backend; e terceiro, garantir a cobertura de testes.
