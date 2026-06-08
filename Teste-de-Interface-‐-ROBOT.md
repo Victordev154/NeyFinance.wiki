@@ -1,56 +1,164 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>🖥️ Teste de Interface – NeyFinance</h1><h2>📌 Objetivo</h2><p>Validar o funcionamento da interface do sistema NeyFinance, garantindo que os usuários consigam realizar suas operações de forma correta, intuitiva e segura, sem apresentar erros durante a interação com as funcionalidades disponíveis.</p><hr><h1>🎯 Escopo do Teste</h1><p>Os testes de interface tiveram como foco validar os principais fluxos utilizados pelos usuários do sistema:</p><ul><li><p>Autenticação de usuários;</p></li><li><p>Cadastro de lançamentos financeiros;</p></li><li><p>Consulta de lançamentos cadastrados;</p></li><li><p>Exclusão de lançamentos;</p></li><li><p>Controle de acesso a funcionalidades protegidas.</p></li></ul><hr><h1>📋 Cenários de Teste</h1><h2>CT-001 – Login de Usuário</h2><h3>Objetivo</h3><p>Validar o acesso ao sistema utilizando credenciais válidas.</p><h3>Pré-condições</h3><ul><li><p>Usuário previamente cadastrado no sistema.</p></li><li><p>Serviço da aplicação em execução.</p></li></ul><h3>Passos Executados</h3><ol><li><p>Acessar a tela de login.</p></li><li><p>Informar e-mail válido.</p></li><li><p>Informar senha válida.</p></li><li><p>Acionar o botão de autenticação.</p></li></ol><h3>Resultado Esperado</h3><ul><li><p>Sistema autentica o usuário.</p></li><li><p>Token JWT é gerado.</p></li><li><p>Usuário recebe autorização para acessar funcionalidades protegidas.</p></li></ul><h3>Resultado Obtido</h3><p>✅ Usuário autenticado com sucesso.</p><h3>Status</h3><p><strong>APROVADO</strong></p><hr><h2>CT-002 – Cadastro de Lançamento</h2><h3>Objetivo</h3><p>Validar o cadastro de uma receita financeira.</p><h3>Pré-condições</h3><ul><li><p>Usuário autenticado.</p></li><li><p>Token JWT válido.</p></li></ul><h3>Dados Utilizados</h3>
-Campo | Valor
--- | --
-Descrição | Salário Junho
-Valor | 5000,00
-Tipo | Receita
-Categoria | Salário
-Data | 01/06/2025
+# Teste de Interface
 
-<hr><h1>📸 Evidências</h1><h2>Execução Automatizada dos Testes</h2><p>Os testes foram automatizados utilizando Robot Framework, permitindo a validação contínua dos principais fluxos da aplicação.</p><h3>Ferramentas Utilizadas</h3><ul><li><p>Robot Framework</p></li><li><p>RequestsLibrary</p></li><li><p>Collections</p></li><li><p>String Library</p></li></ul><h3>Resultado da Execução</h3><ul><li><p>Total de testes executados: 5</p></li><li><p>Total de testes aprovados: 5</p></li><li><p>Total de falhas: 0</p></li><li><p>Taxa de sucesso: 100%</p></li></ul><p><strong>Inserir abaixo a captura de tela da execução dos testes no terminal contendo o resultado da suíte Robot Framework.</strong></p></body></html><!--EndFragment-->
-</body>
-</html><html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>🖥️ Teste de Interface – NeyFinance</h1><h2>📌 Objetivo</h2><p>Validar o funcionamento da interface do sistema NeyFinance, garantindo que os usuários consigam realizar suas operações de forma correta, intuitiva e segura, sem apresentar erros durante a interação com as funcionalidades disponíveis.</p><hr><h1>🎯 Escopo do Teste</h1><p>Os testes de interface tiveram como foco validar os principais fluxos utilizados pelos usuários do sistema:</p><ul><li><p>Autenticação de usuários;</p></li><li><p>Cadastro de lançamentos financeiros;</p></li><li><p>Consulta de lançamentos cadastrados;</p></li><li><p>Exclusão de lançamentos;</p></li><li><p>Controle de acesso a funcionalidades protegidas.</p></li></ul><hr><h1>📋 Cenários de Teste</h1><h2>CT-001 – Login de Usuário</h2><h3>Objetivo</h3><p>Validar o acesso ao sistema utilizando credenciais válidas.</p><h3>Pré-condições</h3><ul><li><p>Usuário previamente cadastrado no sistema.</p></li><li><p>Serviço da aplicação em execução.</p></li></ul><h3>Passos Executados</h3><ol><li><p>Acessar a tela de login.</p></li><li><p>Informar e-mail válido.</p></li><li><p>Informar senha válida.</p></li><li><p>Acionar o botão de autenticação.</p></li></ol><h3>Resultado Esperado</h3><ul><li><p>Sistema autentica o usuário.</p></li><li><p>Token JWT é gerado.</p></li><li><p>Usuário recebe autorização para acessar funcionalidades protegidas.</p></li></ul><h3>Resultado Obtido</h3><p>✅ Usuário autenticado com sucesso.</p><h3>Status</h3><p><strong>APROVADO</strong></p><hr><h2>CT-002 – Cadastro de Lançamento</h2><h3>Objetivo</h3><p>Validar o cadastro de uma receita financeira.</p><h3>Pré-condições</h3><ul><li><p>Usuário autenticado.</p></li><li><p>Token JWT válido.</p></li></ul><h3>Dados Utilizados</h3>
-Campo | Valor
--- | --
-Descrição | Salário Junho
-Valor | 5000,00
-Tipo | Receita
-Categoria | Salário
-Data | 01/06/2025
+## Objetivo
 
-<hr><h1>📸 Evidências</h1><h2>Execução Automatizada dos Testes</h2><p>Os testes foram automatizados utilizando Robot Framework, permitindo a validação contínua dos principais fluxos da aplicação.</p><h3>Ferramentas Utilizadas</h3><ul><li><p>Robot Framework</p></li><li><p>RequestsLibrary</p></li><li><p>Collections</p></li><li><p>String Library</p></li></ul><h3>Resultado da Execução</h3><ul><li><p>Total de testes executados: 5</p></li><li><p>Total de testes aprovados: 5</p></li><li><p>Total de falhas: 0</p></li><li><p>Taxa de sucesso: 100%</p></li></ul><p><strong>Inserir abaixo a captura de tela da execução dos testes no terminal contendo o resultado da suíte Robot Framework.</strong></p></body></html><!--EndFragment-->
-</body>
-</html><html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>🖥️ Teste de Interface – NeyFinance</h1><h2>📌 Objetivo</h2><p>Validar o funcionamento da interface do sistema NeyFinance, garantindo que os usuários consigam realizar suas operações de forma correta, intuitiva e segura, sem apresentar erros durante a interação com as funcionalidades disponíveis.</p><hr><h1>🎯 Escopo do Teste</h1><p>Os testes de interface tiveram como foco validar os principais fluxos utilizados pelos usuários do sistema:</p><ul><li><p>Autenticação de usuários;</p></li><li><p>Cadastro de lançamentos financeiros;</p></li><li><p>Consulta de lançamentos cadastrados;</p></li><li><p>Exclusão de lançamentos;</p></li><li><p>Controle de acesso a funcionalidades protegidas.</p></li></ul><hr><h1>📋 Cenários de Teste</h1><h2>CT-001 – Login de Usuário</h2><h3>Objetivo</h3><p>Validar o acesso ao sistema utilizando credenciais válidas.</p><h3>Pré-condições</h3><ul><li><p>Usuário previamente cadastrado no sistema.</p></li><li><p>Serviço da aplicação em execução.</p></li></ul><h3>Passos Executados</h3><ol><li><p>Acessar a tela de login.</p></li><li><p>Informar e-mail válido.</p></li><li><p>Informar senha válida.</p></li><li><p>Acionar o botão de autenticação.</p></li></ol><h3>Resultado Esperado</h3><ul><li><p>Sistema autentica o usuário.</p></li><li><p>Token JWT é gerado.</p></li><li><p>Usuário recebe autorização para acessar funcionalidades protegidas.</p></li></ul><h3>Resultado Obtido</h3><p>✅ Usuário autenticado com sucesso.</p><h3>Status</h3><p><strong>APROVADO</strong></p><hr><h2>CT-002 – Cadastro de Lançamento</h2><h3>Objetivo</h3><p>Validar o cadastro de uma receita financeira.</p><h3>Pré-condições</h3><ul><li><p>Usuário autenticado.</p></li><li><p>Token JWT válido.</p></li></ul><h3>Dados Utilizados</h3>
-Campo | Valor
--- | --
-Descrição | Salário Junho
-Valor | 5000,00
-Tipo | Receita
-Categoria | Salário
-Data | 01/06/2025
+Validar o funcionamento da interface do sistema NeyFinance, garantindo que os usuários consigam realizar suas operações de forma correta, intuitiva e segura.
 
-<hr><h1>📸 Evidências</h1><h2>Execução Automatizada dos Testes</h2><p>Os testes foram automatizados utilizando Robot Framework, permitindo a validação contínua dos principais fluxos da aplicação.</p><h3>Ferramentas Utilizadas</h3><ul><li><p>Robot Framework</p></li><li><p>RequestsLibrary</p></li><li><p>Collections</p></li><li><p>String Library</p></li></ul><h3>Resultado da Execução</h3><ul><li><p>Total de testes executados: 5</p></li><li><p>Total de testes aprovados: 5</p></li><li><p>Total de falhas: 0</p></li><li><p>Taxa de sucesso: 100%</p></li></ul><p><strong>Inserir abaixo a captura de tela da execução dos testes no terminal contendo o resultado da suíte Robot Framework.</strong></p></body></html><!--EndFragment-->
-</body>
-</html><html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>🖥️ Teste de Interface – NeyFinance</h1><h2>📌 Objetivo</h2><p>Validar o funcionamento da interface do sistema NeyFinance, garantindo que os usuários consigam realizar suas operações de forma correta, intuitiva e segura, sem apresentar erros durante a interação com as funcionalidades disponíveis.</p><hr><h1>🎯 Escopo do Teste</h1><p>Os testes de interface tiveram como foco validar os principais fluxos utilizados pelos usuários do sistema:</p><ul><li><p>Autenticação de usuários;</p></li><li><p>Cadastro de lançamentos financeiros;</p></li><li><p>Consulta de lançamentos cadastrados;</p></li><li><p>Exclusão de lançamentos;</p></li><li><p>Controle de acesso a funcionalidades protegidas.</p></li></ul><hr><h1>📋 Cenários de Teste</h1><h2>CT-001 – Login de Usuário</h2><h3>Objetivo</h3><p>Validar o acesso ao sistema utilizando credenciais válidas.</p><h3>Pré-condições</h3><ul><li><p>Usuário previamente cadastrado no sistema.</p></li><li><p>Serviço da aplicação em execução.</p></li></ul><h3>Passos Executados</h3><ol><li><p>Acessar a tela de login.</p></li><li><p>Informar e-mail válido.</p></li><li><p>Informar senha válida.</p></li><li><p>Acionar o botão de autenticação.</p></li></ol><h3>Resultado Esperado</h3><ul><li><p>Sistema autentica o usuário.</p></li><li><p>Token JWT é gerado.</p></li><li><p>Usuário recebe autorização para acessar funcionalidades protegidas.</p></li></ul><h3>Resultado Obtido</h3><p>✅ Usuário autenticado com sucesso.</p><h3>Status</h3><p><strong>APROVADO</strong></p><hr><h2>CT-002 – Cadastro de Lançamento</h2><h3>Objetivo</h3><p>Validar o cadastro de uma receita financeira.</p><h3>Pré-condições</h3><ul><li><p>Usuário autenticado.</p></li><li><p>Token JWT válido.</p></li></ul><h3>Dados Utilizados</h3>
-Campo | Valor
--- | --
-Descrição | Salário Junho
-Valor | 5000,00
-Tipo | Receita
-Categoria | Salário
-Data | 01/06/2025
+## Escopo do Teste
 
-<hr><h1>📸 Evidências</h1><h2>Execução Automatizada dos Testes</h2><p>Os testes foram automatizados utilizando Robot Framework, permitindo a validação contínua dos principais fluxos da aplicação.</p><h3>Ferramentas Utilizadas</h3><ul><li><p>Robot Framework</p></li><li><p>RequestsLibrary</p></li><li><p>Collections</p></li><li><p>String Library</p></li></ul><h3>Resultado da Execução</h3><ul><li><p>Total de testes executados: 5</p></li><li><p>Total de testes aprovados: 5</p></li><li><p>Total de falhas: 0</p></li><li><p>Taxa de sucesso: 100%</p></li></ul><p>
+Os testes tiveram como foco:
 
-<img width="601" height="293" alt="image" src="https://github.com/user-attachments/assets/84da137b-bf78-4a2d-bb27-5f13afb7db1d" />
+- Autenticação de usuários;
+- Cadastro de lançamentos;
+- Consulta de lançamentos;
+- Exclusão de lançamentos;
+- Controle de acesso.
 
-</body>
-</html>
+## CT-001 – Login de Usuário
+
+### Objetivo
+Validar o acesso ao sistema utilizando credenciais válidas.
+
+### Pré-condições
+
+- Usuário previamente cadastrado.
+- Aplicação em execução.
+
+### Passos Executados
+
+1. Acessar a tela de login.
+2. Informar e-mail válido.
+3. Informar senha válida.
+4. Realizar autenticação.
+
+### Resultado Esperado
+
+- Usuário autenticado.
+- Token JWT gerado.
+
+### Resultado Obtido
+
+✅ Usuário autenticado com sucesso.
+
+### Status
+
+Aprovado
+
+---
+
+## CT-002 – Cadastro de Lançamento
+
+### Objetivo
+
+Validar o cadastro de uma receita financeira.
+
+### Dados Utilizados
+
+| Campo | Valor |
+|---------|---------|
+| Descrição | Salário Junho |
+| Valor | 5000,00 |
+| Tipo | Receita |
+| Categoria | Salário |
+| Data | 01/06/2025 |
+
+### Resultado Esperado
+
+- Registro criado com sucesso.
+- Código HTTP 200.
+
+### Resultado Obtido
+
+✅ Lançamento cadastrado.
+
+### Status
+
+Aprovado
+
+---
+
+## CT-003 – Consulta de Lançamentos
+
+### Resultado Esperado
+
+- Retornar lista de lançamentos.
+- Código HTTP 200.
+
+### Resultado Obtido
+
+✅ Lista retornada corretamente.
+
+### Status
+
+Aprovado
+
+---
+
+## CT-004 – Exclusão de Lançamento
+
+### Resultado Esperado
+
+- Exclusão do registro.
+- Código HTTP 204.
+
+### Resultado Obtido
+
+✅ Exclusão realizada com sucesso.
+
+### Status
+
+Aprovado
+
+---
+
+## CT-005 – Controle de Acesso
+
+### Cenário
+
+Tentativa de acesso sem Token JWT.
+
+### Resultado Esperado
+
+- Retorno HTTP 403.
+
+### Resultado Obtido
+
+✅ Acesso bloqueado.
+
+### Status
+
+Aprovado
+
+## Resumo da Execução
+
+| Caso de Teste | Resultado |
+|---------------|------------|
+| CT-001 | ✅ Aprovado |
+| CT-002 | ✅ Aprovado |
+| CT-003 | ✅ Aprovado |
+| CT-004 | ✅ Aprovado |
+| CT-005 | ✅ Aprovado |
+
+## Resultado Geral
+
+| Métrica | Valor |
+|----------|--------|
+| Testes Executados | 5 |
+| Testes Aprovados | 5 |
+| Testes Reprovados | 0 |
+| Taxa de Sucesso | 100% |
+
+## Evidências
+
+### Execução Automatizada com Robot Framework
+
+Os testes foram automatizados utilizando Robot Framework para validação dos principais fluxos da API.
+
+**Resultado:**
+
+- 5 testes executados
+- 5 testes aprovados
+- 0 falhas encontradas
+- 100% de sucesso
+
+<img width="601" height="293" alt="Captura de tela 2026-06-08 133651" src="https://github.com/user-attachments/assets/d054f861-6a5a-4844-8582-f18424a36d47" />
