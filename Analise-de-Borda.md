@@ -1,26 +1,11 @@
-# Análise de Caixa Branca (analise de borda)
+## Técnica Aplicada: Análise de Valor Limite (Critério de Borba, 2001)
 
-Este documento apresenta a análise estrutural do código-fonte do backend do NeyFinance, aplicando conceitos de cobertura de código para garantir a integridade dos fluxos lógicos internos.
+Aplicamos o critério de Borba (2001) para a análise das fronteiras (bordas) do campo `Valor` da transação, mapeando os pontos exatos de transição de estado do sistema (limite igual a R$ 0,00).
 
----
+### Matriz de Valores Limites (Borba)
 
-## 1. Fluxo Alvo da Análise
-Para esta análise estrutural, focamos no método de validação de regras de negócio dentro do serviço de transações (`LancamentoService.java`), que decide se uma movimentação financeira é válida ou deve ser rejeitada.
-
-O algoritmo interno segue a seguinte lógica estrutural:
-
-```java
-public void validarLancamento(LancamentoDTO dados) {
-    // Caminho 1: Valida se o valor é nulo ou negativo
-    if (dados.getValor() == null || dados.getValor() <= 0) {
-        throw new ValidacaoException("Valor do lançamento incorreto.");
-    }
-    
-    // Caminho 2: Valida obrigatoriedade da categoria para despesas
-    if (dados.getTipo() == TipoLancamento.DESPESA && dados.getCategoria() == null) {
-        throw new ValidacaoException("Categoria é obrigatória para despesas.");
-    }
-    
-    // Caminho 3: Fluxo de Sucesso
-    salvarNoBanco(dados);
-}
+| Caso de Teste | Valor Exato | Classificação (Borba) | Classe de Equivalência | Resultado Esperado |
+| :--- | :--- | :---: | :--- | :--- |
+| **CT-BVA-01** | -R$ 0,01 | **Off (Out)** | Fora do Limite (Inválido) | Erro: Valor inválido (HTTP 400) |
+| **CT-BVA-02** | R$ 0,00 | **On** | Na Fronteira (Inválido) | Erro: Valor inválido (HTTP 400) |
+| **CT-BVA-03** | R$ 0,01 | **In** | Dentro do Limite (Válido) | Transação criada com sucesso (HTTP 201) |
