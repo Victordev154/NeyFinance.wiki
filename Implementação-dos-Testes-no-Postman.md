@@ -47,7 +47,7 @@ Os scripts de teste utilizados encontram-se no arquivo:
 
 Ou:
 
-- [Arquivo de Scripts](../blob/main/postman-tests/login-tests.js)
+- [Arquivo de Scripts](https://github.com/Victordev154/NeyFinance/tree/main/postman-test)
 
 ---
 
