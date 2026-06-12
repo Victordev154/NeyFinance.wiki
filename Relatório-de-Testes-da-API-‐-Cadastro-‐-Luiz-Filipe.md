@@ -154,9 +154,3 @@ Validar o funcionamento do endpoint de cadastro de usuários da API NeyFinance, 
 Os testes realizados no endpoint de cadastro demonstraram que a API responde corretamente aos cenários previstos na Tabela de Decisão, retornando códigos HTTP adequados para situações de sucesso e erro.
 
 ---
-
-## Referências
-
-- [Modelagem de Teste de API - Tabela de Decisão - Cadastro - Luiz Filipe](https://github.com/Victordev154/NeyFinance/wiki/Modelagem-de-Teste-de-API---Tabela-de-Decis%C3%A3o---Cadastro---Luiz-Filipe)
-- [Documentação do Endpoint - Cadastro de Usuário - Luiz Filipe](https://github.com/Victordev154/NeyFinance/wiki/Documenta%C3%A7%C3%A3o-do-Endpoint---Cadastro-de-Usu%C3%A1rio---Luiz-Filipe)
-- [Implementação dos Testes no Postman - Cadastro - Luiz Filipe](https://github.com/Victordev154/NeyFinance/wiki/Implementa%C3%A7%C3%A3o-dos-Testes-no-Postman---Cadastro---Luiz-Filipe)
