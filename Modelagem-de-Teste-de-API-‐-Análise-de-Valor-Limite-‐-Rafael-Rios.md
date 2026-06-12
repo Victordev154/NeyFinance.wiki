@@ -1,56 +1,34 @@
-# Modelagem de Teste de API - Análise de Valor Limite
+# Documentação do Endpoint POST /usuarios
 
-## Técnica Utilizada
+## Objetivo
 
-### Análise de Valor Limite
-
-A técnica de Análise de Valor Limite consiste em testar valores próximos aos limites aceitos pelo sistema, pois é nesses pontos que normalmente ocorrem falhas de validação.
+Realizar o cadastro de novos usuários no sistema NeyFinance.
 
 ---
 
-## Endpoint Testado
+## Endpoint
 
-### POST /usuarios
-
-Responsável pelo cadastro de novos usuários no sistema NeyFinance.
-
----
-
-## Regra de Negócio Avaliada
-
-O campo **senha** deve possuir entre 6 e 20 caracteres.
+```http
+POST /usuarios
+```
 
 ---
 
-## Valores de Teste
+## Descrição
 
-| Cenário | Quantidade de Caracteres | Resultado Esperado |
-|----------|-------------------------|-------------------|
-| Abaixo do limite | 5 | Rejeitar cadastro |
-| Limite mínimo | 6 | Permitir cadastro |
-| Acima do limite mínimo | 7 | Permitir cadastro |
-| Abaixo do limite máximo | 19 | Permitir cadastro |
-| Limite máximo | 20 | Permitir cadastro |
-| Acima do limite | 21 | Rejeitar cadastro |
+Este endpoint recebe os dados de um usuário e realiza seu cadastro no sistema.
 
 ---
 
-## Casos de Teste
+## Cabeçalhos
 
-| ID | Cenário | Entrada | Resultado Esperado |
-|----|----------|----------|-------------------|
-| CT001 | Senha com 5 caracteres | "12345" | Status 400 |
-| CT002 | Senha com 6 caracteres | "123456" | Status 201 |
-| CT003 | Senha com 7 caracteres | "1234567" | Status 201 |
-| CT004 | Senha com 19 caracteres | Senha válida | Status 201 |
-| CT005 | Senha com 20 caracteres | Senha válida | Status 201 |
-| CT006 | Senha com 21 caracteres | Senha inválida | Status 400 |
+| Cabeçalho | Valor |
+|------------|--------|
+| Content-Type | application/json |
 
 ---
 
-## Massa de Dados
-
-### Cadastro Válido
+## Body da Requisição
 
 ```json
 {
@@ -60,33 +38,74 @@ O campo **senha** deve possuir entre 6 e 20 caracteres.
 }
 ```
 
-### Cadastro Inválido
+---
+
+## Parâmetros
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---------|---------|---------|---------|
+| nome | String | Sim | Nome do usuário |
+| email | String | Sim | E-mail do usuário |
+| senha | String | Sim | Senha de acesso |
+
+---
+
+## Resposta de Sucesso
+
+### Status 201
 
 ```json
 {
+  "id": 1,
   "nome": "Usuário Teste",
-  "email": "teste@neyfinance.com",
-  "senha": "12345"
+  "email": "teste@neyfinance.com"
 }
 ```
 
 ---
 
-## Critérios de Aprovação
+## Possíveis Erros
 
-- O sistema deve aceitar senhas entre 6 e 20 caracteres.
-- O sistema deve rejeitar senhas com menos de 6 caracteres.
-- O sistema deve rejeitar senhas com mais de 20 caracteres.
-- Os códigos HTTP retornados devem ser compatíveis com cada cenário.
+### Status 400 - Dados Inválidos
+
+```json
+{
+  "message": "Dados inválidos"
+}
+```
+
+### Status 409 - Usuário Já Cadastrado
+
+```json
+{
+  "message": "E-mail já cadastrado"
+}
+```
 
 ---
 
-## Justificativa da Técnica
+## Casos de Teste Relacionados
 
-A Análise de Valor Limite foi escolhida porque a validação de tamanho de campos é uma das situações mais comuns para aplicação dessa técnica. Os testes concentram-se nos pontos de maior probabilidade de falha, aumentando a eficiência da validação.
+| ID | Cenário |
+|----|----------|
+| CT001 | Cadastro com dados válidos |
+| CT002 | Senha com 5 caracteres |
+| CT003 | Senha com 6 caracteres |
+| CT004 | Senha com 20 caracteres |
+| CT005 | Senha com 21 caracteres |
+| CT006 | E-mail já cadastrado |
+
+---
+
+## Regras de Negócio
+
+- Nome é obrigatório.
+- E-mail deve ser único.
+- Senha deve possuir entre 6 e 20 caracteres.
+- Todos os campos obrigatórios devem ser informados.
 
 ---
 
 ## Resultado Esperado
 
-O endpoint deve aceitar apenas valores dentro dos limites definidos pelas regras de negócio, garantindo a integridade dos dados cadastrados no sistema.
+O endpoint deve permitir o cadastro apenas quando todos os dados estiverem de acordo com as regras de negócio do sistema.
