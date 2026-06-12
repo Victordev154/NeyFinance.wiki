@@ -113,9 +113,3 @@ Validar o comportamento da tela de login do sistema NeyFinance para diferentes c
 
 Os testes automatizados executados na tela de login utilizando Robot Framework e SeleniumLibrary apresentaram conformidade com o comportamento esperado. Todos os cenários definidos na Tabela de Decisão foram validados com sucesso.
 
----
-
-## Referências
-
-- [Modelagem de Teste de Interface - Tabela de Decisão - Login - Luiz Filipe](https://github.com/Victordev154/NeyFinance/wiki/Modelagem-de-Teste-de-Interface---Tabela-de-Decis%C3%A3o---Login---Luiz-Filipe)
-- [Script de Teste de Interface - Login - Luiz Filipe](https://github.com/Victordev154/NeyFinance/blob/main/tests/login_test.robot)
