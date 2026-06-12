@@ -143,10 +143,3 @@ DELETE http://localhost:8080/usuarios/1
 ## Conclusão
 
 Os testes realizados no endpoint de exclusão demonstraram que a API responde corretamente para a maioria dos cenários. Foi identificada uma falha no tratamento de ID inexistente, onde a API retorna `500 Internal Server Error` em vez de `404 Not Found`. Os demais cenários apresentaram comportamento esperado.
-
----
-
-## Referências
-
-- [Modelagem de Teste de API - Particionamento de Equivalência - Delete - Luiz Filipe](https://github.com/Victordev154/NeyFinance/wiki/Modelagem-de-Teste-de-API---Particionamento-de-Equival%C3%AAncia---Delete---Luiz-Filipe)
-- [Documentação do Endpoint - Delete de Usuário - Luiz Filipe](https://github.com/Victordev154/NeyFinance/wiki/Documenta%C3%A7%C3%A3o-do-Endpoint---Delete-de-Usu%C3%A1rio---Luiz-Filipe)
