@@ -77,19 +77,6 @@ teste-ui/login-transicao-estados.robot
 
 ```bash
 robot teste-ui/login-transicao-estados.robot
-```
----
-
-## Evidência do Terminal
-
----
-
-## Evidência do Report
-
----
-
-## Evidência do Log
-
 
 ---
 
@@ -119,7 +106,7 @@ robot teste-ui/login-transicao-estados.robot
 
 ### CT02 – Senha incorreta
 
-**Resultado Esperado**
+**Resultado **
 
 ```text
 Sistema deve permanecer na tela de login.
