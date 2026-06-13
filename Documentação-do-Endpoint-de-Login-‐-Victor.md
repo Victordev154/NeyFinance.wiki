@@ -20,7 +20,7 @@ Realizar a autenticação de usuários cadastrados no sistema.
 https://api.seuprojeto.com/api/login
 ```
 
-> Substituir pela URL real da API.
+
 
 ---
 
@@ -59,7 +59,7 @@ POST
 200 OK
 ```
 
-**Exemplo**
+**Exemplo feito**
 
 ```json
 {
