@@ -32,3 +32,12 @@
 *Observação: Coloque os arquivos report.html, log.html e output.xml gerados pelo Robot Framework no repositório e atualize os links acima.*
 
 ## Comando de execução utilizado
+## Resumo dos Resultados
+
+| Total de testes | Aprovados | Reprovados |
+|---|---|---|
+| 5 | 5 | 0 |
+
+## Conclusão
+
+Os testes automatizados executados utilizando Robot Framework e SeleniumLibrary apresentaram conformidade com o comportamento esperado da tela de cadastro, sem divergências entre os resultados esperados e os resultados obtidos.
