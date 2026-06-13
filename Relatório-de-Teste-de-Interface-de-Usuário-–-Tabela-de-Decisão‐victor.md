@@ -40,15 +40,11 @@ Aprovados: X
 Reprovados: Y
 ```
 
-(Substituir pelos resultados reais obtidos.)
-
 ---
 
 ## Evidências
 
 ### Execução do Robot Framework
-
-> Inserir print da execução no terminal.
 
 ---
 
@@ -60,7 +56,6 @@ Reprovados: Y
 
 ### Log.html
 
-> Inserir print do log.html gerado pelo Robot Framework.
 
 ---
 
@@ -84,7 +79,6 @@ Sistema permitiu acesso indevidamente.
 
 #### Screenshot
 
-> Inserir captura de tela da falha.
 
 #### Log do Robot Framework
 
@@ -94,7 +88,6 @@ AssertionError: Expected error message not displayed.
 
 #### Report
 
-> Inserir trecho ou print do report.html destacando a falha.
 
 ---
 
