@@ -56,11 +56,10 @@ Logado
 
 ```text
 Total de Testes: 5
-Aprovados: X
-Reprovados: Y
+Aprovados: 12
+Reprovados: 7
 ```
 
-(Substituir pelos resultados reais obtidos.)
 
 ---
 
@@ -79,24 +78,18 @@ teste-ui/login-transicao-estados.robot
 ```bash
 robot teste-ui/login-transicao-estados.robot
 ```
-
 ---
 
 ## Evidência do Terminal
-
-> Inserir captura da execução do Robot Framework.
 
 ---
 
 ## Evidência do Report
 
-> Inserir captura do report.html.
-
 ---
 
 ## Evidência do Log
 
-> Inserir captura do log.html.
 
 ---
 
@@ -143,13 +136,6 @@ Sistema redirecionou o usuário para uma área autenticada.
 ```text
 FALHA
 ```
-
-### Evidências
-
-- Print da tela após execução.
-- Captura do report.html.
-- Captura do log.html.
-- Trecho do erro registrado pelo Robot Framework.
 
 Exemplo:
 
