@@ -23,14 +23,13 @@
 
 | Condições / Regras | R1 | R2 | R3 | R4 |
 |-------------------|----|----|----|----|
-| C1 – Usuário cadastrado | S | S | N | - |
-| C2 – Senha correta | S | N | - | - |
-| C3 – Token enviado | - | - | S | N |
-| **Ações** | | | | |
-| A1 – Permitir autenticação | X | - | - | - |
-| A2 – Retornar token JWT | X | - | - | - |
-| A3 – Permitir acesso ao recurso | - | - | X | - |
-| A4 – Retornar erro | - | X | - | X |
+| Usuário cadastrado | Sim | Sim | Não | Tanto Faz |
+| Senha correta | Sim | Não | Tanto Faz | Tanto Faz |
+| Token enviado | Tanto Faz | Tanto Faz | Sim | Não |
+| Permitir autenticação | Sim | Não | Não | Não |
+| Retornar token JWT | Sim | Não | Não | Não |
+| Permitir acesso ao recurso | Não | Não | Sim | Não |
+| Retornar erro | Não | Sim | Não | Sim |
 
 ---
 
