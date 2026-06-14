@@ -1,9 +1,53 @@
-## Tabela de Decisão — Testes NeyFinance
+# Tabela de Decisão — Autenticação e Acesso ao NeyFinance
 
-| ID | Caso de Teste | Pré-condição | Entrada | Resultado Esperado | Status |
-|---|---|---|---|---|---|
-| TC-01 | Login deve retornar token JWT | Usuário cadastrado no banco | `login: joao@teste.com`, `senha: 123456` | HTTP 200 + token JWT | ✅ PASS |
-| TC-02 | Cadastrar lançamento de receita | Usuário autenticado (token válido) | `usuarioId, descricao, valor, tipo=RECEITA, categoria, data` | HTTP 200 + dados do lançamento | ⏳ Em ajuste |
-| TC-03 | Listar lançamentos do usuário | Usuário com lançamentos cadastrados | `GET /lancamentos/usuario/{id}` | HTTP 200 + lista não vazia | ⏳ Em ajuste |
-| TC-04 | Excluir lançamento | Lançamento existente no banco | `DELETE /lancamentos/{id}` | HTTP 204 | ⏳ Em ajuste |
-| TC-05 | Requisição sem token retorna 403 | Backend no ar | POST sem header `Authorization` | HTTP 403 | ✅ PASS |
+## Condições
+
+| Condição | Descrição |
+|-----------|-----------|
+| C1 | Usuário cadastrado |
+| C2 | Senha correta |
+| C3 | Token enviado |
+
+## Ações
+
+| Ação | Descrição |
+|--------|--------|
+| A1 | Permitir autenticação |
+| A2 | Retornar token JWT |
+| A3 | Permitir acesso ao recurso |
+| A4 | Retornar erro de autenticação/autorização |
+
+---
+
+## Tabela de Decisão
+
+| Condições / Regras | R1 | R2 | R3 | R4 |
+|-------------------|----|----|----|----|
+| C1 – Usuário cadastrado | S | S | N | - |
+| C2 – Senha correta | S | N | - | - |
+| C3 – Token enviado | - | - | S | N |
+| **Ações** | | | | |
+| A1 – Permitir autenticação | X | - | - | - |
+| A2 – Retornar token JWT | X | - | - | - |
+| A3 – Permitir acesso ao recurso | - | - | X | - |
+| A4 – Retornar erro | - | X | - | X |
+
+---
+
+## Casos de Teste Derivados
+
+| Caso de Teste | Regra | Resultado Esperado |
+|--------------|--------|-------------------|
+| CT01 | R1 | Login realizado com sucesso e retorno de token JWT |
+| CT02 | R2 | Falha de autenticação (credenciais inválidas) |
+| CT03 | R3 | Acesso autorizado ao recurso protegido |
+| CT04 | R4 | Retorno HTTP 403 por ausência de token |
+
+---
+
+### Legenda
+
+- **S** = Sim
+- **N** = Não
+- **-** = Tanto Faz
+- **X** = Ação executada
