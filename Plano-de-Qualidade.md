@@ -1,36 +1,105 @@
-**1. Atributos de Qualidade Relevantes (ISO 25010)**
+# Plano de Qualidade (PQ)
 
-Adequação Funcional :
+## 1. Atributos de Qualidade Relevantes (ISO/IEC 25010)
 
-Justificativa: Como é um app financeiro, o sistema precisa realizar os cálculos de saldo e lucro sem erros.
-Meta: 100% das funções de cálculo devem apresentar resultados corretos em testes manuais.
+### 1.1 Adequação Funcional
 
-Segurança :
+**Justificativa:**
+O NeyFinance é um sistema de controle financeiro. Portanto, os cálculos de receitas, despesas, saldo e lucro devem refletir corretamente os valores informados pelo usuário.
 
-Justificativa: O usuário confiará dados de renda e gastos ao app. A privacidade é fundamental.
-Meta: O sistema deve impedir o acesso de qualquer usuário não autenticado aos dados de terceiros em 100% das tentativas.
+**Meta de Qualidade:**
+- 100% dos cálculos de saldo e lucro devem apresentar resultados corretos durante os testes.
 
-Usabilidade :
+**Métrica:**
+- Taxa de Erro de Cálculo = (Quantidade de cálculos incorretos / Quantidade total de cálculos testados) × 100
+- Meta: 0% de erro.
 
-Justificativa : O freelancer precisa de agilidade. Se o app for difícil de usar, ele será abandonado.
-Meta : Um novo usuário deve conseguir realizar o cadastro de uma despesa em menos de 30 segundos na primeira tentativa.
+**Metodologia de Validação:**
+- Executar testes manuais cadastrando receitas e despesas conhecidas.
+- Conferir os resultados utilizando calculadora externa.
+- Comparar o saldo exibido pelo sistema com o valor esperado.
+- Registrar evidências dos testes realizados.
 
-**2. Metodologia para Validação** -> Aqui descrevemos como vamos medir se as metas acima foram atingidas:
+---
 
-Métricas Utilizadas:
+### 1.2 Segurança
 
-Taxa de Erro de Cálculo: (Total de cálculos errados / Total de testes realizados).
-Tempo de Execução da Tarefa: Cronometragem do tempo para completar um cadastro.
-Exatidão do Saldo: Conferência se a soma de (Entradas - Saídas) resulta no valor correto exibido na tela.
+**Justificativa:**
+O sistema armazena informações financeiras pessoais dos usuários, exigindo proteção contra acessos indevidos.
 
-Ferramentas e Procedimentos:
+**Meta de Qualidade:**
+- Nenhum usuário não autenticado deve conseguir acessar informações financeiras protegidas.
 
-Teste de Mesa (Manual): Utilizaremos uma calculadora externa para conferir se os valores que o usuário digitou batem com o "Total Disponível" que o software mostra em texto.
-Roteiro de Cliques: Seguiremos um passo a passo para garantir que o botão "Salvar" realmente guarde a informação e que o botão "Excluir" remova o item da lista corretamente.
-Validação de Campos: Testar se o sistema avisa o usuário caso ele esqueça de preencher o valor ou a categoria (conforme a nossa RdN 03).
+**Métrica:**
+- Taxa de Acesso Indevido = (Número de acessos indevidos bem-sucedidos / Número total de tentativas de acesso) × 100
+- Meta: 0% de acessos indevidos.
 
-**3. Métodos em Cenário Real**
+**Metodologia de Validação:**
+- Tentar acessar páginas protegidas sem realizar login.
+- Tentar acessar URLs internas diretamente pelo navegador.
+- Verificar se o sistema redireciona o usuário para a tela de autenticação.
+- Registrar os resultados de cada tentativa.
 
-Testes de Carga : Em um cenário real, usaríamos uma ferramentas para simular 10.000 freelancers acessando o ZenFinance ao mesmo tempo para garantir que o servidor não caia.
+---
 
-Testes de Intrusão : Contratação de especialistas em segurança para tentar "hackear" o sistema e encontrar brechas nos dados financeiros.
+### 1.3 Usabilidade
+
+**Justificativa:**
+O público-alvo é composto principalmente por freelancers e profissionais autônomos que precisam registrar informações rapidamente.
+
+**Meta de Qualidade:**
+- Um novo usuário deve conseguir cadastrar uma despesa em até 30 segundos durante a primeira utilização.
+
+**Métrica:**
+- Tempo Médio de Cadastro = Soma dos tempos de execução / Quantidade de usuários avaliados
+- Meta: até 30 segundos.
+
+**Metodologia de Validação:**
+- Selecionar usuários sem experiência prévia com o sistema.
+- Solicitar o cadastro de uma despesa simples.
+- Cronometrar o tempo necessário para concluir a tarefa.
+- Calcular o tempo médio obtido.
+
+---
+
+## 2. Resumo das Métricas
+
+| Atributo | Métrica | Meta |
+|-----------|-----------|-----------|
+| Adequação Funcional | Taxa de Erro de Cálculo | 0% |
+| Segurança | Taxa de Acesso Indevido | 0% |
+| Usabilidade | Tempo Médio de Cadastro | ≤ 30 segundos |
+
+---
+
+## 3. Procedimentos de Avaliação
+
+### Adequação Funcional
+- Cadastro de receitas.
+- Cadastro de despesas.
+- Conferência manual dos cálculos.
+- Comparação entre resultado esperado e resultado exibido.
+
+### Segurança
+- Acesso sem autenticação.
+- Tentativas de acesso direto por URL.
+- Verificação do bloqueio e redirecionamento.
+
+### Usabilidade
+- Execução de tarefas por novos usuários.
+- Cronometragem do processo.
+- Registro do tempo necessário para conclusão.
+
+---
+
+## 4. Considerações Futuras
+
+Caso o sistema evolua para um ambiente de produção com grande número de usuários, poderão ser realizados:
+
+### Testes de Desempenho
+- Simulação de múltiplos acessos simultâneos para avaliar estabilidade e tempo de resposta.
+
+### Testes de Segurança Avançados
+- Análises de vulnerabilidade.
+- Testes de intrusão (Pentest).
+- Avaliação de proteção dos dados financeiros armazenados.
