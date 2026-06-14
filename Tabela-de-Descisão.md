@@ -49,4 +49,3 @@
 - **S** = Sim
 - **N** = Não
 - **-** = Tanto Faz
-- **X** = Ação executada
